@@ -1,39 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clayton Borges — portfolio
 
-## Getting Started
+Source code of my personal portfolio: a bilingual (EN/PT) Next.js site with scroll-driven sections, real-time 3D, Web Audio and **The Lab**, a set of 22 generative p5.js experiments organised as a "field guide to emergence".
 
-First, run the development server:
+**Live:** https://claytonborges-portfolio.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Home page](docs/images/home.png)
+
+![The Lab](docs/images/lab.png)
+
+## What's inside
+
+- **Portfolio pages** (`/en`, `/pt`): home, projects with case studies, hardware, about and contact. Smooth scrolling with Lenis, animation with GSAP, background sketches in p5.js and Three.js.
+- **The Lab** (`/lab`): 22 scroll-driven experiments in three acts (Form, Force, Mind): cellular automata, L-systems, strange attractors, Ising model, Chladni patterns, fractals and more. Each one lives at its own `/lab-phase-*` route and can also be read as a sequential narrative (`/lab-part-1` to `/lab-part-3`).
+- **Sound**: small synths written with the Web Audio API (`src/lib/audio/`) used by the interactive instrument pieces.
+- **Contact form**: a Next.js route handler (`src/app/api/contact`) that sends mail through [Resend](https://resend.com).
+- **i18n**: locale-prefixed routes with a small proxy that redirects to the default locale; strings live in `src/lib/i18n/{en,pt}.json`.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Lenis · p5.js 2 · Three.js · Web Audio API · Resend · deployed on Vercel.
+
+## Project structure
+
+```
+src/
+  app/
+    [locale]/          portfolio pages (home, projects, hardware, about, contact)
+    lab/               Lab landing page
+    lab-part-*/        Lab as a three-act narrative
+    lab-phase-*/       one route per Lab experiment
+    api/contact/       contact form endpoint (Resend)
+  components/
+    *Lab.tsx           the Lab experiments (p5.js sketches as React components)
+    sections/          page sections
+    sketches/          background and decorative sketches
+  lib/
+    data/              projects, case studies, experiments, stack
+    audio/             Web Audio synths
+    i18n/              EN/PT dictionaries
+  proxy.ts             locale redirect
+case-studies/          long-form case study texts
+public/                images, videos and project media
+docs/                  design notes, plans and audits written while building the site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires Node.js 20+.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000 (it redirects to `/en`). The Lab is at http://localhost:3000/lab.
 
-To learn more about Next.js, take a look at the following resources:
+Optional environment variables (`.env.local`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Used for |
+| --- | --- |
+| `RESEND_API_KEY` | sending the contact form; without it the endpoint returns an error and the rest of the site works |
+| `NEXT_PUBLIC_SITE_URL` | canonical URL for metadata, `robots.txt` and the sitemap |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Other scripts:
 
-## Deploy on Vercel
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The large GLB models used by the experimental 3D world scene (`src/components/WorldLab.tsx`) are not in the repository: `public/models` is kept empty and excluded from Vercel uploads. Drop your own `.glb` files there to try that scene locally; the rest of the site does not need them.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Status
+
+Live and actively maintained. The `docs/` folder keeps the design and planning notes from each iteration of the site (in Portuguese and English).
 
 ## License
 
