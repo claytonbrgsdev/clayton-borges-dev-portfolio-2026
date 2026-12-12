@@ -285,7 +285,7 @@ export function LSystemLab() {
   const sectionEls   = useRef<Array<HTMLDivElement|null>>(Array(12).fill(null));
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
   const activeChNames = locale === "pt" ? CH_NAMES_L_PT : CH_NAMES_L;
   const activeHeadings = locale === "pt" ? HEADINGS_L_PT : HEADINGS_L;
 

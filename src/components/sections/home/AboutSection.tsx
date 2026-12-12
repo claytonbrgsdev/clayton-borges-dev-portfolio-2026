@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMediaQuery } from "@/hooks/useClientValue";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types";
 
@@ -22,15 +22,7 @@ const STACK_CATEGORIES = [
 
 export function AboutSection({ dict }: AboutSectionProps) {
   const t = dict.home.about_section;
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mql = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mql.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, []);
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   return (
     <section

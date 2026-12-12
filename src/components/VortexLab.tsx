@@ -337,7 +337,7 @@ export function VortexLab() {
   const sectionEls   = useRef<Array<HTMLDivElement|null>>(Array(12).fill(null));
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
 
   useEffect(() => {
     const container = containerRef.current, scroll = scrollRef.current;

@@ -300,7 +300,7 @@ export function GasLab() {
   const sectionEls   = useRef<Array<HTMLDivElement|null>>(Array(12).fill(null));
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
   const activeChNames = locale === "pt" ? CH_NAMES_G_PT : CH_NAMES_G;
   const activeHeadings = locale === "pt" ? HEADINGS_G_PT : HEADINGS_G;
 

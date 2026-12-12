@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useClientSnapshot } from "@/hooks/useClientValue";
 import Link from "next/link";
 import { LAB_PARTS, ROMAN } from "@/lib/data/lab-narrative";
 import type { LabPart } from "@/lib/data/lab-narrative";
@@ -20,11 +21,16 @@ const FOCUS_LABELS_PT: Record<LabFocus | "ALL", string> = {
 
 // ── Visited phases hook ────────────────────────────────────────────────────────
 function useVisitedPhases(): string[] {
-  const [visited, setVisited] = useState<string[]>([]);
-  useEffect(() => {
-    try { setVisited(JSON.parse(localStorage.getItem("lab_visited") ?? "[]")); } catch {}
-  }, []);
-  return visited;
+  // Raw string snapshot (stable between renders); parsed below.
+  const raw = useClientSnapshot(() => {
+    try { return localStorage.getItem("lab_visited") ?? "[]"; } catch { return "[]"; }
+  }, "[]");
+  return useMemo(() => {
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as string[]) : [];
+    } catch { return []; }
+  }, [raw]);
 }
 
 // ── Focus color map ────────────────────────────────────────────────────────────

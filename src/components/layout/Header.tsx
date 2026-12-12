@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useIsClient } from "@/hooks/useClientValue";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types";
 
@@ -39,12 +40,14 @@ export function Header({ dict }: HeaderProps) {
 
   // Tooltip: mounted=false on SSR to avoid hydration mismatch, then shows for 5s.
   const tooltipText = dict.home.section_labels.lang_tooltip;
-  const [tipVisible, setTipVisible] = useState(false);
+  const isClient = useIsClient();
+  // null = automatic (shown once mounted); hover and the 5s timer override it.
+  const [tipOverride, setTipVisible] = useState<boolean | null>(null);
   useEffect(() => {
-    setTipVisible(true);
     const t = setTimeout(() => setTipVisible(false), 5000);
     return () => clearTimeout(t);
   }, []);
+  const tipVisible = tipOverride ?? isClient;
 
   const navLinks = [
     { label: dict.nav.home,     href: `/${locale}`         },
