@@ -1142,7 +1142,7 @@ function ContactPanel({ vis }: { vis: number }) {
         <Rule n="04" label="Contact" vis={vis} />
         <h2 className="font-black text-white uppercase leading-[0.84]"
             style={{ fontSize: "clamp(100px,18vw,240px)", letterSpacing: "-0.04em", textShadow: glo }}>
-          LET'S<br />
+          LET&apos;S<br />
           <span style={{ color: ACCENT }}>WORK.</span>
         </h2>
         <p className="font-mono text-[11px] font-semibold tracking-[0.14em] mt-8 ml-1"

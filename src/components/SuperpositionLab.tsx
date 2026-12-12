@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 // ── Grid ──────────────────────────────────────────────────────────────────────
 const NX = 192, NY = 128;
@@ -330,7 +331,7 @@ export function SuperpositionLab() {
       </div>
 
       {/* Back link */}
-      <a
+      <Link
         href="/"
         style={{
           position: "fixed",
@@ -349,7 +350,7 @@ export function SuperpositionLab() {
         onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.28)"; }}
       >
         ← BACK
-      </a>
+      </Link>
     </div>
   );
 }

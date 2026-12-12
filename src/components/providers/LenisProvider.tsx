@@ -1,15 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { ReactNode } from "react";
 
-const LenisContext = createContext<Lenis | null>(null);
-
 export function LenisProvider({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -18,7 +14,6 @@ export function LenisProvider({ children }: { children: ReactNode }) {
       smoothWheel: true,
     });
 
-    lenisRef.current = lenis;
     // Expose for programmatic scrolling from child components
     (window as unknown as { __lenis: Lenis }).__lenis = lenis;
 
@@ -39,13 +34,5 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisRef.current}>
-      {children}
-    </LenisContext.Provider>
-  );
-}
-
-export function useLenis() {
-  return useContext(LenisContext);
+  return <>{children}</>;
 }

@@ -279,9 +279,9 @@ function buildSketch(
               // Plate vignette — slight dimming at edges
               const vigW  = Math.max(0, 1 - rn * rn * 0.45);
 
-              let r4 = lerp(lerp(pR, wR, posW), cR, negW) * vigW + nR * nodal;
-              let g4 = lerp(lerp(pG, wG, posW), cG, negW) * vigW + nG * nodal;
-              let b4 = lerp(lerp(pB, wB, posW), cB, negW) * vigW + nB * nodal;
+              const r4 = lerp(lerp(pR, wR, posW), cR, negW) * vigW + nR * nodal;
+              const g4 = lerp(lerp(pG, wG, posW), cG, negW) * vigW + nG * nodal;
+              const b4 = lerp(lerp(pB, wB, posW), cB, negW) * vigW + nB * nodal;
 
               d[pi]   = Math.min(255, r4) | 0;
               d[pi+1] = Math.min(255, g4) | 0;

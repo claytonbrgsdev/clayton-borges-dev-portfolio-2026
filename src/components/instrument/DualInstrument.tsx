@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/hooks/useClientValue";
 import dynamic from "next/dynamic";
 import { Slider } from "@/components/instrument/Slider";
 import type { InstrumentLabels, InstrumentSketchProps } from "@/components/instrument/InstrumentSketch";
@@ -39,27 +40,20 @@ export function DualInstrument({ labels }: DualInstrumentProps) {
   // Knob/slider state (drives UI and syncs refs)
   const [knobs, setKnobs] = useState({ rate: 50, swing: 15, vel: 75, dens: 50, mod: 50, atck: 30, rel: 40, filt: 70, chd: 50 });
   const [muted,      setMuted]      = useState(false);
-  const [isMobile,   setIsMobile]   = useState(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const [activeMode, setActiveMode] = useState(1);
 
-  // Sync refs from state on every render
-  bpmRef.current   = Math.round(60 + (knobs.rate / 100) * 120);
-  swingRef.current = knobs.swing;
-  velRef.current   = knobs.vel;
-  mutedRef.current = muted;
-  atckRef.current  = knobs.atck;
-  relRef.current   = knobs.rel;
-  filtRef.current  = knobs.filt;
-  chdRef.current   = knobs.chd;
-
-  // Mobile detection
+  // Sync refs from state after each change (the audio loop reads the refs)
   useEffect(() => {
-    const mql = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mql.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, []);
+    bpmRef.current   = Math.round(60 + (knobs.rate / 100) * 120);
+    swingRef.current = knobs.swing;
+    velRef.current   = knobs.vel;
+    mutedRef.current = muted;
+    atckRef.current  = knobs.atck;
+    relRef.current   = knobs.rel;
+    filtRef.current  = knobs.filt;
+    chdRef.current   = knobs.chd;
+  }, [knobs, muted]);
 
   // Keyboard shortcut: M = mute
   useEffect(() => {
