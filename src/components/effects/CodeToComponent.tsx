@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useIsClient, useRichMotion } from "@/hooks/useClientValue";
 import type { ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -15,13 +16,10 @@ export function CodeToComponent({ children, codeBlock, className }: CodeToCompon
   const codeLayerRef = useRef<HTMLDivElement>(null);
   const renderedLayerRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const [skipEffect, setSkipEffect] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.innerWidth < 768;
-    setSkipEffect(prefersReducedMotion || isMobile);
-  }, []);
+  // null until we know (SSR / hydration), then whether to skip the effect.
+  const isClient = useIsClient();
+  const richMotion = useRichMotion();
+  const skipEffect: boolean | null = isClient ? !richMotion : null;
 
   useEffect(() => {
     if (skipEffect !== false) return;

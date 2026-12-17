@@ -324,7 +324,7 @@ export function SpiroLab() {
   const sRefs     = useRef<(HTMLDivElement | null)[]>([]);
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
 
   useEffect(() => {
     const wrap   = wrapRef.current!;

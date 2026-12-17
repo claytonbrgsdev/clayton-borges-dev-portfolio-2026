@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef } from "react";
+import { useIsClient, useRichMotion } from "@/hooks/useClientValue";
 import { P5Canvas, type P5Sketch } from "@/lib/p5-react";
 import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 
@@ -127,17 +128,8 @@ function StaticGeometry({ variant }: { variant: number }) {
 
 export function PrincipleGeometry({ variant, className }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const mobile = window.innerWidth < 768;
-    setEnabled(!reduced && !mobile);
-  }, []);
+  const mounted = useIsClient();
+  const enabled = useRichMotion();
 
   const progressRef = useScrollProgress(containerRef, {
     start: "top 90%",

@@ -242,7 +242,7 @@ interface MorphicWorldProps {
 export function MorphicWorld({ onLockChange }: MorphicWorldProps) {
   const containerRef    = useRef<HTMLDivElement>(null);
   const lockCallbackRef = useRef(onLockChange);
-  lockCallbackRef.current = onLockChange;
+  useEffect(() => { lockCallbackRef.current = onLockChange; }, [onLockChange]);
 
   useEffect(() => {
     const container = containerRef.current;

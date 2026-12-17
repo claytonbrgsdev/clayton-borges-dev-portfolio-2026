@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useClientSnapshot } from "@/hooks/useClientValue";
 
 export type LabLocale = "pt" | "en";
 
@@ -35,13 +36,12 @@ function readInitial(): LabLocale {
 }
 
 export function useLabLocale(): [LabLocale, (l: LabLocale) => void] {
-  // Start with "en" to match the default fallback and avoid a PT flash on
-  // the initial render before the useEffect fires.
-  const [locale, setLocaleState] = useState<LabLocale>("en");
-
-  useEffect(() => {
-    setLocaleState(readInitial());
-  }, []);
+  // Server render and hydration use "en" (the default fallback, avoids a PT
+  // flash); on the client the initial value comes from readInitial(). Once
+  // the visitor picks a language, that choice wins.
+  const initial = useClientSnapshot<LabLocale>(readInitial, "en");
+  const [chosen, setLocaleState] = useState<LabLocale | null>(null);
+  const locale = chosen ?? initial;
 
   const setLocale = useCallback((l: LabLocale) => {
     try { localStorage.setItem(KEY, l); } catch {}

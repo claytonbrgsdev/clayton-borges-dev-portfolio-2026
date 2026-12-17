@@ -18,7 +18,7 @@ const stateGrid = new Uint8Array(N_CA);  // ring buffer of rows
 const curRow    = new Uint8Array(W_CA);
 const nxtRow    = new Uint8Array(W_CA);
 let   rowHead   = 0;  // oldest row index (next to be overwritten)
-let   ruleTable = new Uint8Array(8);
+const   ruleTable = new Uint8Array(8);
 
 function buildRuleTable(rule: number) {
   for (let i = 0; i < 8; i++) ruleTable[i] = (rule >> i) & 1;

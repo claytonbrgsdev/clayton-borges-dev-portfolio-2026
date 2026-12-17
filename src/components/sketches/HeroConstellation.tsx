@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { useIsClient, useRichMotion } from "@/hooks/useClientValue";
 import type p5Type from "p5";
 import { P5Canvas, type P5Sketch } from "@/lib/p5-react";
 import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
@@ -23,19 +24,15 @@ const TRAIL   = 1800;       // max trail points
 
 export function HeroConstellation() {
   const bodyRef    = useRef<HTMLElement | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const [enabled, setEnabled] = useState(false);
+  const mounted = useIsClient();
+  const enabled = useRichMotion();
   // Normalised mouse position 0→1
   const mouseXRef  = useRef(0.5);
   // Scroll velocity — pixels/frame, smoothed via lerp (0 when still)
   const velocityRef = useRef(0);
 
   useEffect(() => {
-    setMounted(true);
     bodyRef.current = document.body;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile  = window.innerWidth < 768;
-    setEnabled(!reduced && !mobile);
   }, []);
 
   useEffect(() => {

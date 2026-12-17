@@ -172,7 +172,7 @@ function buildSketch(
       }
     }
 
-    let cachedDipoles: Dipole[]=[...CONFIGS[0]];
+    const cachedDipoles: Dipole[]=[...CONFIGS[0]];
     let computeFrame=0;
 
     const sketch=(p:p5Type)=>{
@@ -310,7 +310,7 @@ export function FluxLab() {
   const sectionEls   = useRef<Array<HTMLDivElement|null>>(Array(12).fill(null));
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
 
   useEffect(()=>{
     const container=containerRef.current, scroll=scrollRef.current;

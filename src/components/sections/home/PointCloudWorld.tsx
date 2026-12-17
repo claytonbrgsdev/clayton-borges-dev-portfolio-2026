@@ -187,7 +187,7 @@ interface PointCloudWorldProps {
 export function PointCloudWorld({ onLockChange }: PointCloudWorldProps) {
   const containerRef    = useRef<HTMLDivElement>(null);
   const lockCallbackRef = useRef(onLockChange);
-  lockCallbackRef.current = onLockChange;
+  useEffect(() => { lockCallbackRef.current = onLockChange; }, [onLockChange]);
 
   useEffect(() => {
     const container = containerRef.current;

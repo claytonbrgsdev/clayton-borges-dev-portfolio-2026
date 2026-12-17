@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useIsClient } from "@/hooks/useClientValue";
 import { P5Canvas } from "@/lib/p5-react";
 import type { P5Sketch } from "@/lib/p5-react";
 import { experiments, featuredExperiments } from "@/lib/data/experiments";
@@ -43,7 +44,7 @@ interface Props {
 export function LabShowcase({ locale }: Props) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [hovered, setHovered]     = useState(false);
-  const [mounted, setMounted]     = useState(false);
+  const mounted = useIsClient(); // mount guard (avoid SSR)
 
   // Refs read by sketch — no re-render needed
   const focusRef      = useRef<LabFocus>(FEATURED[0].focus as LabFocus);
@@ -62,9 +63,6 @@ export function LabShowcase({ locale }: Props) {
       transitionRef.current = 1;
     }
   }, [focus]);
-
-  // Mount guard (avoid SSR)
-  useEffect(() => { setMounted(true); }, []);
 
   // Auto-advance every 4 s, paused on hover
   useEffect(() => {
@@ -86,7 +84,7 @@ export function LabShowcase({ locale }: Props) {
       size: number;
     };
 
-    let particles: Particle[] = [];
+    const particles: Particle[] = [];
 
     // Interpolated color state
     let curR = 140, curG = 210, curB = 255;

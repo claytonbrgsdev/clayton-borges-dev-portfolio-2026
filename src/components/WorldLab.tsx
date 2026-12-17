@@ -2396,13 +2396,21 @@ const BG_PRESETS = [
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
+function defaultParams(id: WorldId): Record<string, number> {
+  return Object.fromEntries(PARAM_DEFS[id].map(d => [d.key, d.default]));
+}
+
 export function WorldLab() {
   const containerRef  = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<WorldId>("v1");
   const [panelOpen, setPanelOpen] = useState(false);
-  const [params, setParams] = useState<Record<string, number>>(
-    () => Object.fromEntries(PARAM_DEFS["v1"].map(d => [d.key, d.default]))
-  );
+  const [params, setParams] = useState<Record<string, number>>(() => defaultParams("v1"));
+  const selectWorld = (id: WorldId) => {
+    if (id === active) return;
+    setActive(id);
+    // Reset params to the new world's defaults
+    setParams(defaultParams(id));
+  };
   const [brightness,     setBrightness]     = useState(1.0);
   const [bgColor,        setBgColor]        = useState<string>(BG_PRESETS[0].hex);
   const [selectedModel,  setSelectedModel]  = useState<ModelFilename>(MODEL_CATALOG[0].filename);
@@ -2533,16 +2541,14 @@ export function WorldLab() {
     controls.minDistance = 3;
     controls.maxDistance = active === "v7" ? 600 : 300;
     controls.update();
-
-    // Reset params to this world's defaults
-    setParams(Object.fromEntries(PARAM_DEFS[active].map(d => [d.key, d.default])));
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Brightness → CSS filter on renderer canvas ─────────────────────────────
   useEffect(() => {
-    const el = rendererRef.current?.domElement;
-    if (!el) return;
-    el.style.filter = brightness === 1.0 ? "" : `brightness(${brightness})`;
+    rendererRef.current?.domElement.style.setProperty(
+      "filter",
+      brightness === 1.0 ? "" : `brightness(${brightness})`,
+    );
   }, [brightness]);
 
   // ── Background color → renderer clear color ────────────────────────────────
@@ -2583,7 +2589,7 @@ export function WorldLab() {
         {WORLDS.map(w => (
           <button
             key={w.id}
-            onClick={() => setActive(w.id)}
+            onClick={() => selectWorld(w.id)}
             className={`px-6 py-3 font-mono text-sm border-r border-white/10 transition-colors ${
               active === w.id
                 ? "text-white bg-white/8"

@@ -308,7 +308,7 @@ export function WireWorldLab() {
   const sectionEls   = useRef<Array<HTMLDivElement|null>>(Array(12).fill(null));
   const [locale] = useLabLocale();
   const localeRef = useRef<"pt"|"en">(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
   const activeChNames = locale === "pt" ? CH_NAMES_WW_PT : CH_NAMES_WW;
   const activeHeadings = locale === "pt" ? HEADINGS_WW_PT : HEADINGS_WW;
 

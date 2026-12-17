@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useIsClient, useRichMotion } from "@/hooks/useClientValue";
 import { P5Canvas, type P5Sketch } from "@/lib/p5-react";
 import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 import { gsap } from "@/lib/gsap";
@@ -29,17 +30,11 @@ function flatten(stack: StackCategory[]): FlatItem[] {
 
 export function StackOrbitField({ stack, className }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const [fallback, setFallback] = useState(false);
+  const mounted = useIsClient();
+  const fallback = !useRichMotion();
 
   const flat = useMemo(() => flatten(stack), [stack]);
 
-  useEffect(() => {
-    setMounted(true);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = window.innerWidth < 768;
-    setFallback(reduced || mobile);
-  }, []);
 
   const progressRef = useScrollProgress(containerRef, {
     start: "top bottom",
