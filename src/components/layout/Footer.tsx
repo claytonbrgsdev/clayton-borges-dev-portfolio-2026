@@ -8,7 +8,7 @@ interface FooterProps {
   locale: Locale;
 }
 
-export function Footer({ dict, locale }: FooterProps) {
+export function Footer({ dict }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (

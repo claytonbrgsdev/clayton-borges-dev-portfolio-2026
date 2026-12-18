@@ -9,7 +9,7 @@ const lerp = (a: number, b: number, t: number) => a+(b-a)*t;
 const secAlpha = (sp: number, i0: number, i1: number, o0: number, o1: number) =>
   ss(i0,i1,sp)*(1-ss(o0,o1,sp));
 
-const W_SIM=240, H_SIM=160, N_SIM=W_SIM*H_SIM;
+const W_SIM=240, H_SIM=160;
 const PHI=1.6180339887;
 const EPS=1.5;      // singularity softening
 const BAND_SCALE=28;

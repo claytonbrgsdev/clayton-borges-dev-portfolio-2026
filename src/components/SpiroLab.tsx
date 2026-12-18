@@ -86,7 +86,8 @@ function drawDelta_S(chIdx: number, cx: number, cy: number, R: number, t0: numbe
         const t = t0 + (t1 - t0) * i / n;
         const r = Math.cos(l.k * t) * R;
         const x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
-        first ? (oc.moveTo(x, y), first = false) : oc.lineTo(x, y);
+        if (first) { oc.moveTo(x, y); first = false; }
+        else oc.lineTo(x, y);
       }
       oc.stroke();
     }
@@ -100,7 +101,8 @@ function drawDelta_S(chIdx: number, cx: number, cy: number, R: number, t0: numbe
         const t = t0 + (t1 - t0) * i / n;
         const x = cx + Math.sin(l.a * t + l.d) * R * 0.88;
         const y = cy + Math.sin(l.b * t) * R * 0.72;
-        first ? (oc.moveTo(x, y), first = false) : oc.lineTo(x, y);
+        if (first) { oc.moveTo(x, y); first = false; }
+        else oc.lineTo(x, y);
       }
       oc.stroke();
     }
@@ -115,7 +117,8 @@ function drawDelta_S(chIdx: number, cx: number, cy: number, R: number, t0: numbe
         const t = t0 + (t1 - t0) * i / n;
         const x = cx + sc * ((l.R - l.r) * Math.cos(t) + l.d * Math.cos((l.R - l.r) / l.r * t));
         const y = cy + sc * ((l.R - l.r) * Math.sin(t) - l.d * Math.sin((l.R - l.r) / l.r * t));
-        first ? (oc.moveTo(x, y), first = false) : oc.lineTo(x, y);
+        if (first) { oc.moveTo(x, y); first = false; }
+        else oc.lineTo(x, y);
       }
       oc.stroke();
     }
@@ -129,7 +132,8 @@ function drawDelta_S(chIdx: number, cx: number, cy: number, R: number, t0: numbe
         const t = t0 + (t1 - t0) * i / n;
         const r2 = superR(t, l.m, l.n1, l.n2, l.n3) * R * 0.82;
         const x = cx + r2 * Math.cos(t), y = cy + r2 * Math.sin(t);
-        first ? (oc.moveTo(x, y), first = false) : oc.lineTo(x, y);
+        if (first) { oc.moveTo(x, y); first = false; }
+        else oc.lineTo(x, y);
       }
       oc.stroke();
     }

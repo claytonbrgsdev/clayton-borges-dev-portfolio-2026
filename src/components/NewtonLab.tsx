@@ -47,7 +47,6 @@ function newtonStep(zr: number, zi: number, n: number): [number, number] {
     pnm1r = z3r; pnm1i = z3i;
     pnr = z3r*zr - z3i*zi; pni = z3r*zi + z3i*zr;
   } else if (n === 5) {
-    const z3r = z2r*zr - z2i*zi, z3i = z2r*zi + z2i*zr;
     const z4r = z2r*z2r - z2i*z2i, z4i = 2*z2r*z2i;
     pnm1r = z4r; pnm1i = z4i;
     pnr = z4r*zr - z4i*zi; pni = z4r*zi + z4i*zr;

@@ -11,7 +11,6 @@ const MONO: React.CSSProperties = {
 
 // 4 mosaic columns × 2 rows = all 8 featured projects visible simultaneously
 // without vertical scrolling (panoramic single-viewport layout).
-const COLS = 4;
 
 export function WorkHorizontal({ locale }: { locale: string }) {
   const [active, setActive] = useState(0);

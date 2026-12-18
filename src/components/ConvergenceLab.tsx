@@ -1351,7 +1351,7 @@ export function ConvergenceLab() {
       renderer.dispose();
       if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement);
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   const touring      = introPhase === "touring";
   const showTerminal = introPhase === "typing" || introPhase === "collapsing";

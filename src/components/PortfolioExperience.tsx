@@ -13,7 +13,6 @@ import { StackOrbitField } from "@/components/sketches/StackOrbitField";
 import { ContactWaveform, type ContactLink } from "@/components/sketches/ContactWaveform";
 import { PrinciplesFullscreen } from "@/components/sections/home/PrinciplesFullscreen";
 import { LabShowcase } from "@/components/sections/home/LabShowcase";
-import { StatsStrip } from "@/components/StatsStrip";
 import { WorkHorizontal } from "@/components/sections/home/WorkHorizontal";
 import { HorizontalLabFlow } from "@/components/sections/home/HorizontalLabFlow";
 

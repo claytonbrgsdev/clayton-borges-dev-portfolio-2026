@@ -151,7 +151,6 @@ function lerpForm(fA: AttractorForm, fB: AttractorForm, t: number): [number, num
 
 const BASE_ITERS      = 2_000;
 const DECAY_ALPHA     = 0.015;
-const DECAY_FILL      = `rgba(5, 5, 8, ${0.015})`; // precomputed — avoids string alloc + CSS parse every frame
 const SCROLL_VH       = 500;
 const ATTRACTOR_SCALE = 5.0;
 const DPR             = 0.5;  // render at half resolution; CSS scales 2× — 4× fewer pixels per frame

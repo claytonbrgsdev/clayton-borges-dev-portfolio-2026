@@ -401,7 +401,6 @@ export function LabPart3() {
       inst = p5inst;
     });
     return () => { alive = false; inst?.remove(); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const positions: React.CSSProperties[] = [
