@@ -10,7 +10,7 @@ const secAlpha = (sp: number, i0: number, i1: number, o0: number, o1: number) =>
   ss(i0,i1,sp)*(1-ss(o0,o1,sp));
 
 // ── Wave optics constants ──────────────────────────────────────────────────────
-const W_W = 200, H_W = 133, N_W = W_W * H_W;
+const W_W = 200, H_W = 133;
 const TWO_PI = Math.PI * 2;
 
 // Chapter source configurations: [x, y][] in simulation space

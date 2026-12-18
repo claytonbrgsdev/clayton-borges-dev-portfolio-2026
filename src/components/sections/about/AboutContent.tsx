@@ -35,7 +35,7 @@ const education = [
   { school: "Udemy", degree: "Web Development", period: "2023 – Present" },
 ];
 
-export function AboutContent({ dict, locale }: AboutContentProps) {
+export function AboutContent({ dict }: AboutContentProps) {
   const { about } = dict;
 
   return (

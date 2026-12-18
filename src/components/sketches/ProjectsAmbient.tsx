@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback } from "react";
-import type p5Type from "p5";
 import { P5Canvas, type P5Sketch } from "@/lib/p5-react";
 
 interface Orb {

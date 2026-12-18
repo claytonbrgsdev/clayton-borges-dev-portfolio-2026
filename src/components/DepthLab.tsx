@@ -139,7 +139,8 @@ export function DepthLab() {
         const radius = blendR(θ, t, sp) * R;
         const x = cx + Math.cos(θ) * radius;
         const y = cy + Math.sin(θ) * radius;
-        i === 0 ? p.moveTo(x, y) : p.lineTo(x, y);
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
       }
       p.closePath();
       return p;

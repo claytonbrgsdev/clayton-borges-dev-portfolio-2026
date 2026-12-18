@@ -238,8 +238,8 @@ export function OdysseyLab() {
       for (let i = 0; i <= 320; i++) {
         const θ = (i / 320) * TAU + rot;
         const r = rMaster(θ, tau + tOff, fsp) * R;
-        i === 0 ? ctx.moveTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r)
-                : ctx.lineTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
+        if (i === 0) ctx.moveTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
+        else ctx.lineTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
       }
       ctx.closePath();
     };
@@ -249,8 +249,8 @@ export function OdysseyLab() {
       for (let i = 0; i <= 320; i++) {
         const θ = (i / 320) * TAU + rot;
         const r = rMaster(θ, tau + tOff, fsp) * R;
-        i === 0 ? p.moveTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r)
-                : p.lineTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
+        if (i === 0) p.moveTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
+        else p.lineTo(cx + Math.cos(θ)*r, cy + Math.sin(θ)*r);
       }
       p.closePath();
       return p;

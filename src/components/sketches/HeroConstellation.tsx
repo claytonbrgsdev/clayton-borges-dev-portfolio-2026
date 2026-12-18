@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useIsClient, useRichMotion } from "@/hooks/useClientValue";
-import type p5Type from "p5";
 import { P5Canvas, type P5Sketch } from "@/lib/p5-react";
 import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 

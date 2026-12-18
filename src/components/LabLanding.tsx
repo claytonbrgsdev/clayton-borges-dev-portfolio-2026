@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useClientSnapshot } from "@/hooks/useClientValue";
 import Link from "next/link";
 import { LAB_PARTS, ROMAN } from "@/lib/data/lab-narrative";

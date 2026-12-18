@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import type { Locale } from "@/types";
 
 interface Props {
   locale: Locale;
 }
 
-const MONO: React.CSSProperties = {
-  fontFamily: "var(--font-geist-mono)",
-  letterSpacing: "0.12em",
-  textTransform: "uppercase",
-};
 
 const SANS: React.CSSProperties = {
   fontFamily: "var(--font-geist-sans)",

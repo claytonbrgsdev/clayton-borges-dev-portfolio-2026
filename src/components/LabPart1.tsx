@@ -799,7 +799,7 @@ export function LabPart1() {
 
   // Keep localeRef in sync so the running sketch always reads the current locale
   // without needing to be rebuilt.
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
 
   const scrollRef    = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -814,7 +814,6 @@ export function LabPart1() {
       inst = p5inst;
     });
     return () => { alive = false; inst?.remove(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const base: React.CSSProperties = {

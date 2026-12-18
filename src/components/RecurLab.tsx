@@ -101,7 +101,8 @@ export function RecurLab() {
         const r = rForm(θ, tau + tauOff, sp) * R;
         const x = cx + Math.cos(θ) * r;
         const y = cy + Math.sin(θ) * r;
-        i === 0 ? p.moveTo(x, y) : p.lineTo(x, y);
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
       }
       p.closePath();
       return p;
@@ -117,7 +118,6 @@ export function RecurLab() {
       const rot = tau * 0.009; // slow drift
 
       const cplx    = totalComplexity(sp);
-      const rising  = ss(0.04, 0.50, sp);   // used for accumulation feel
       const returning = ss(0.72, 1.00, sp); // the slow return to self
 
       const R = baseR * (1.0 + 0.065 * cplx + 0.022 * Math.sin(tau * 0.40));

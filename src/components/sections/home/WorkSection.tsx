@@ -115,7 +115,6 @@ interface ProjectCardData {
 }
 
 const border = "1px solid rgba(10,10,10,0.12)";
-const mono: React.CSSProperties = { fontFamily: "var(--font-geist-mono, monospace)" };
 
 export function WorkSection({ dict, locale }: WorkSectionProps) {
   const t = dict.home.work_section;

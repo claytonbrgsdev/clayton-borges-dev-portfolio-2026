@@ -175,7 +175,7 @@ export function SuperpositionLab() {
 
       // Formula visibility: inverse of any chapter text
       if (formulaRef.current) {
-        const anyVis = CHAPTERS.some((ch, i) => {
+        const anyVis = CHAPTERS.some((ch) => {
           const a = secAlpha(sp, ch.i0, ch.i1, ch.o0, ch.o1);
           return a > 0.05;
         });

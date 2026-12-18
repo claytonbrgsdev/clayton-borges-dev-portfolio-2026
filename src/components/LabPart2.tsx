@@ -86,7 +86,6 @@ function lorenzStep() {
 
 // ── CH3: Game of Life ──────────────────────────────────────────────────────────
 const glCur = new Uint8Array(N_CELLS), glNxt = new Uint8Array(N_CELLS);
-let glFrame = 0;
 function glSeededRng(seed: number) {
   let s = seed | 0;
   return () => { s = (Math.imul(1664525, s) + 1013904223) | 0; return (s >>> 0) / 0xffffffff; };
@@ -102,13 +101,11 @@ function glStep() {
     glNxt[y * GW + x] = (a && (nb === 2 || nb === 3)) || (!a && nb === 3) ? 1 : 0;
   }
   for (let i = 0; i < N_CELLS; i++) glCur[i] = glNxt[i];
-  glFrame++;
 }
 function glInit(seed: number) {
   const rng = glSeededRng(seed);
   for (let i = 0; i < N_CELLS; i++) glCur[i] = rng() < 0.30 ? 1 : 0;
   for (let g = 0; g < 50; g++) glStep();
-  glFrame = 0;
 }
 
 // ── CH4: CA Rule 30 / 110 ──────────────────────────────────────────────────────
@@ -468,7 +465,7 @@ export function LabPart2() {
 
   const [locale] = useLabLocale();
   const localeRef = useRef<LabLocale>(locale);
-  localeRef.current = locale;
+  useEffect(() => { localeRef.current = locale; }, [locale]);
 
   useEffect(() => {
     const container = containerRef.current, scroll = scrollRef.current;
@@ -479,7 +476,6 @@ export function LabPart2() {
       inst = p5inst;
     });
     return () => { alive = false; inst?.remove(); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const positions: React.CSSProperties[] = [

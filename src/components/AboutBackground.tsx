@@ -267,7 +267,7 @@ class WireWorldRenderer implements Renderer {
     const { CX: cx, CY: cy, GW, GH } = this;
     const A=GW*0.39,B=GH*0.39, steps=1800;
     for (let k=0; k<=steps; k++) { const t=k/steps*2*Math.PI; this.w(cx+A*Math.cos(2*t),cy+B*Math.sin(3*t)); }
-    const t0=0; this.hd(cx+A*Math.cos(0),cy+B*Math.sin(0));
+    this.hd(cx+A*Math.cos(0),cy+B*Math.sin(0));
     const tp=(steps-1)/steps*2*Math.PI; this.tl(cx+A*Math.cos(2*tp),cy+B*Math.sin(3*tp));
     const t1=2*Math.PI/3,tp1=t1-2*Math.PI/1800;
     this.hd(cx+A*Math.cos(2*t1),cy+B*Math.sin(3*t1));

@@ -7,7 +7,6 @@ import { P5Canvas } from "@/lib/p5-react";
 import type { P5Sketch } from "@/lib/p5-react";
 import { experiments, featuredExperiments } from "@/lib/data/experiments";
 import type { LabFocus } from "@/lib/data/experiments";
-import type p5Type from "p5";
 
 // ── Color + mode config per focus category ─────────────────────────────────
 const FOCUS_CONFIG: Record<
@@ -52,7 +51,6 @@ export function LabShowcase({ locale }: Props) {
 
   const current = FEATURED[activeIdx];
   const focus   = current.focus as LabFocus;
-  const cfg     = FOCUS_CONFIG[focus];
   const isPt    = locale === "pt";
   const FOCUS_LABEL = isPt ? FOCUS_LABEL_PT : FOCUS_LABEL_EN;
 

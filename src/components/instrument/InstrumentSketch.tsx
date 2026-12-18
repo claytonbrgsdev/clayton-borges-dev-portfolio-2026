@@ -1232,7 +1232,7 @@ export function InstrumentSketch({
       dubChordSynthRef.current?.dispose();
       dubChordSynthRef.current = null;
     };
-  }, [audioCtxRef, mutedRef, bpmRef]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [audioCtxRef, mutedRef, bpmRef]);
 
   const border = "1px solid rgba(10,10,10,0.12)";
   const mono   = "var(--font-geist-mono,monospace)";

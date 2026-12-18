@@ -92,7 +92,6 @@ const OMEGA = [0.048, 0.075, 0.119]; // primary, secondary, tertiary
 // ── Render grid ───────────────────────────────────────────────────────────────
 const W_SIM = 320;
 const H_SIM = 240;
-const N_SIM = W_SIM * H_SIM;
 
 // ── Chapter colour palettes ────────────────────────────────────────────────────
 // Per chapter: [plateR,plateG,plateB, warmR,warmG,warmB, coolR,coolG,coolB, nodalR,nodalG,nodalB]
