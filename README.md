@@ -1,5 +1,7 @@
 # Clayton Borges — portfolio
 
+[![CI](https://github.com/claytonbrgsdev/clayton-borges-dev-portfolio-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/claytonbrgsdev/clayton-borges-dev-portfolio-2026/actions/workflows/ci.yml)
+
 Source code of my personal portfolio: a bilingual (EN/PT) Next.js site with scroll-driven sections, real-time 3D, Web Audio and **The Lab**, a set of 22 generative p5.js experiments organised as a "field guide to emergence".
 
 **Live:** https://claytonborges-portfolio.vercel.app
@@ -69,6 +71,8 @@ npm run build   # production build
 npm run start   # serve the production build
 npm run lint    # ESLint
 ```
+
+Every pull request and every push to `main` runs [GitHub Actions](.github/workflows/ci.yml): `npm ci`, ESLint with `--max-warnings 0` and `npm run build`.
 
 The large GLB models used by the experimental 3D world scene (`src/components/WorldLab.tsx`) are not in the repository: `public/models` is kept empty and excluded from Vercel uploads. Drop your own `.glb` files there to try that scene locally; the rest of the site does not need them.
 
